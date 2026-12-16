@@ -14,61 +14,76 @@ const movements = [
     date: "2026年12月16日",
     city: "豊島区",
     stage: "施行",
-    body: "区内全域で営業日数を年120日に制限。新規制限区域（約7割）も施行され、既存施設にも適用されます。",
+    body: "区内全域で営業は春・夏・冬休みの年120日まで（既存施設にも適用）。住居系など区内約7割の区域では新規開設ができません。",
+    source: "https://www.city.toshima.lg.jp/documents/53829/gaiyou1.pdf",
   },
   {
     date: "2026年11月24日〜12月23日",
     city: "京都市",
     stage: "意見募集中",
-    body: "常駐義務や住居専用地域での営業日数ゼロなど、規制強化案の市民意見募集。2027年2月市会提出予定です。",
+    body: "常駐義務（既存も経過措置後に原則適用）や住居専用地域等での新規ゼロ日規制など、規制強化案の市民意見募集。2027年2月市会提出予定です。",
+    source:
+      "https://www.city.kyoto.lg.jp/templates/pubcomment/hokenfukushi/0000360169.html",
   },
   {
-    date: "2026年12月1日〜",
+    date: "2026年12月1日〜2027年1月4日",
     city: "江戸川区",
     stage: "意見募集中",
-    body: "旅館業法施行条例の改正案について意見募集を開始しています。",
+    body: "旅館業法施行条例及び施行細則の改正案について意見募集しています。",
+    source:
+      "https://www.city.edogawa.tokyo.jp/kuseijoho/kohokocho/publiccomment/koubo/20261201ryokan.html",
   },
   {
-    date: "2026年11月4日",
+    date: "",
     city: "大田区",
     stage: "意見募集結果公表",
-    body: "住宅宿泊事業・旅館業の条例改正案の意見募集結果を公表。修正なしで、2027年度上半期に施行予定です。",
+    body: "住宅宿泊事業・旅館業の改正骨子案への意見要旨と区の考え方を公表。特区民泊の扱いは検討中とされています。",
+    source:
+      "https://www.city.ota.tokyo.jp/seikatsu/hoken/minpaku/minpakujoreikaisei_kekka.files/202610ikenjyuhaku.pdf",
   },
   {
     date: "2026年10月30日",
     city: "大阪市",
     stage: "施行",
-    body: "旅館業条例の改正が施行。常駐義務・構造制限・近隣周知が拡大されました。",
+    body: "旅館業条例の改正が施行。従業者常駐（既存含む）と構造基準を新設し、近隣周知の対象を拡大しました。",
+    source: "https://www.city.osaka.lg.jp/kenko/page/0000435704.html",
   },
   {
     date: "2026年10月15日〜11月13日",
     city: "新宿区",
     stage: "意見募集",
-    body: "住居系地域では原則禁止、商業系は年120日とする規制強化案。既存施設にも2年後に適用する案です。",
+    body: "住居専用・住居・準工業・文教地区では新規禁止（特例住宅認定で年120日可）、商業系は年120日とする規制強化案。実施制限は施行2年後に既存にも適用する案です。",
+    source:
+      "https://www.city.shinjuku.lg.jp/kenkou/kenko01_002177_01_00001.html",
   },
   {
     date: "2026年10月20日",
     city: "世田谷区",
     stage: "素案見直し",
-    body: "改正素案を見直し、新規開設を原則認めない方向が示されました。",
+    body: "改正素案を見直し、住居専用地域では新たな開設（家主居住型等を除く）を原則認めない方向が示されました。",
+    source: "https://www.city.setagaya.lg.jp/02245/36499.html",
   },
   {
     date: "2027年1月7日",
     city: "文京区",
     stage: "施行予定",
-    body: "平日制限を区内全域へ拡大し、近隣説明会と国内代理人を義務化。可決・公布済みで、新規届出が対象です。",
+    body: "平日制限を区内全域へ拡大し、新規届出に近隣説明会を義務化（例外あり）。国内住所のない個人営業者には国内代理人を義務化し、代理人と変更時周知は既存施設にも適用されます。",
+    source: "https://www.city.bunkyo.lg.jp/b026/p003112/index.html",
   },
   {
     date: "2027年1月1日",
     city: "台東区",
     stage: "施行予定",
-    body: "一部区域で新規の営業日数をゼロとする規制の施行が報じられています（平日営業制限は2026年10月1日施行済み）。",
+    body: "第一種・第二種中高層住居専用地域、第一種・第二種文教地区で新規の営業日数をゼロとする規制が施行されます（平日営業制限は2026年10月1日施行済み、新規届出のみ対象で既存は対象外）。",
+    source:
+      "https://www.city.taito.lg.jp/kenchiku/jutaku/eisei/jutakulaw/minpanku20180613_003.html",
   },
   {
     date: "2026年5月29日",
     city: "大阪市",
     stage: "受付終了",
-    body: "特区民泊の新規・変更の受付が終了しました。",
+    body: "特区民泊の新規申請と、居室追加等の変更申請の受付が終了しました。",
+    source: "https://www.city.osaka.lg.jp/kenko/page/0000341012.html",
   },
 ]
 
@@ -142,13 +157,27 @@ export default function Page() {
               <CardHeader className="gap-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline">{m.stage}</Badge>
-                  <span className="text-sm text-muted-foreground">{m.date}</span>
+                  {m.date && (
+                    <span className="text-sm text-muted-foreground">
+                      {m.date}
+                    </span>
+                  )}
                 </div>
                 <CardTitle className="text-base">{m.city}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   {m.body}
+                </p>
+                <p className="pt-2 text-sm">
+                  <a
+                    href={m.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground underline underline-offset-4"
+                  >
+                    公式ページ（原文）
+                  </a>
                 </p>
               </CardContent>
             </Card>
